@@ -1,10 +1,6 @@
 package be_springboot.auth;
 
-import be_springboot.auth.dto.LoginRequest;
-import be_springboot.auth.dto.LoginResponseDto;
-import be_springboot.auth.dto.MeResponseDto;
-import be_springboot.auth.dto.RegisterRequest;
-import be_springboot.auth.dto.UsernameCheckResponseDto;
+import be_springboot.auth.dto.*;
 import be_springboot.common.dto.SuccessResponseDto;
 import be_springboot.security.JwtUtil;
 import be_springboot.user.User;

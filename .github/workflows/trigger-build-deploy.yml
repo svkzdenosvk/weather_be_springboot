@@ -1,7 +1,7 @@
 name: Trigger Render Deploy
 on:
   push:
-    branches: [master]
+    branches: [master, fix_cookies]
 
 jobs:
   deploy:

@@ -17,6 +17,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.http.ResponseCookie;
 
 import java.util.Optional;
 
@@ -113,20 +114,32 @@ public class AuthController {
     }
 
     private void addCookie(HttpServletResponse response, String name, String value, int maxAgeSeconds) {
-        Cookie cookie = new Cookie(name, value);
-        cookie.setHttpOnly(true);
-        cookie.setSecure(!"development".equals(environment));
-        cookie.setPath("/");
-        cookie.setMaxAge(maxAgeSeconds);
-        response.addCookie(cookie);
+
+        boolean isProd = !"development".equals(environment);
+
+        ResponseCookie cookie = ResponseCookie.from(name, value)
+                .httpOnly(true)
+                .secure(isProd)
+                .path("/")
+                .maxAge(maxAgeSeconds)
+                .sameSite(isProd ? "None" : "Lax")
+                .build();
+
+        response.addHeader("Set-Cookie", cookie.toString());
     }
 
     private void clearCookie(HttpServletResponse response, String name) {
-        Cookie cookie = new Cookie(name, "");
-        cookie.setHttpOnly(true);
-        cookie.setPath("/");
-        cookie.setMaxAge(0);
-        response.addCookie(cookie);
+        boolean isProd = !"development".equals(environment);
+
+        ResponseCookie cookie = ResponseCookie.from(name, "")
+                .httpOnly(true)
+                .secure(isProd)
+                .path("/")
+                .maxAge(0)
+                .sameSite(isProd ? "None" : "Lax")
+                .build();
+
+        response.addHeader("Set-Cookie", cookie.toString());
     }
 
     private String getCookieValue(HttpServletRequest request, String name) {

@@ -41,7 +41,7 @@ public class SecurityConfig {
         config.setAllowedOrigins(List.of(
                 "http://localhost:4200",
                 "http://localhost:8080",
-                "https://private-weather-be-springboot.netlify.app/"
+                "https://private-weather-different-be.netlify.app/"
 //                "https://weather-angular21.netlify.app",
         ));
         config.setAllowedMethods(List.of("GET", "POST", "DELETE", "PATCH", "PUT", "OPTIONS"));
